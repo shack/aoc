@@ -30,7 +30,7 @@ def part2(line):
 
     c = dict(Counter(line))
     curr = 'r'
-    total = max(c[curr], 0) * len(pattern)
+    total = c.get(curr, 0) * len(pattern)
     while True:
         del c[curr]
         if len(c) == 0:
