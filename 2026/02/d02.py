@@ -15,18 +15,15 @@ def part1(line):
     print(total)
 
 def part2(line):
-    def distance_from(curr, other):
-        cpos = pattern.find(curr, 0)
-        new = pattern.find(other, 0)
-        dist = new - cpos
-        if dist <= 0:
-            dist += len(pattern)
-        return dist
-
+    l = len(pattern)
     def find_next(curr, remaining):
-        d = { c: distance_from(curr, c) for c in remaining }
-        l = sorted(d.items(), key=lambda x: -x[1])
-        return l[0]
+        cpos = pattern.find(curr, 0)
+        for i in range(l):
+            npos = (cpos - i - 1) % l
+            next = pattern[npos]
+            assert npos >= 0 and npos != cpos and next != curr
+            if next in remaining:
+                return next, npos - cpos if npos > cpos else l - cpos + npos
 
     c = dict(Counter(line))
     curr = 'r'
@@ -37,8 +34,7 @@ def part2(line):
             print(total)
             return
         curr, dist = find_next(curr, c)
-        total += dist + (c[curr] - 1) * len(pattern)
-
+        total += dist + (c[curr] - 1) * l
 
 for line in input:
     part1(line)
