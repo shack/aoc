@@ -18,7 +18,6 @@ def cmd(state, c):
             if v is not None:
                 match k:
                     case 'num':
-                        s = str(state)
                         return int(v) if state == 0 else int(str(state) + v)
                     case 'mul':
                         return state * int(v)
