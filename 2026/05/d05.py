@@ -13,28 +13,28 @@ CMDS = re.compile(r'' \
     r'(\[(?P<bksp>bksp)\])')
 
 def cmd(state, c):
-    if m := CMDS.fullmatch(c):
-        for k, v in m.groupdict().items():
-            if v is not None:
-                match k:
-                    case 'num':
-                        return int(v) if state == 0 else int(str(state) + v)
-                    case 'mul':
-                        return state * int(v)
-                    case 'div':
-                        return state // int(v)
-                    case 'sbs':
-                        s = str(state)
-                        a, b = v.split('->')
-                        s = s.replace(a, b)
-                        return int(s)
-                    case 'oct':
-                        return int(oct(state)[2:])
-                    case 'bksp':
-                        s = str(state)
-                        return int(str(state)[:-1]) if len(s) > 1 else 0
-        assert False, 'no match'
-    assert False, 'no cmd'
+    m = CMDS.fullmatch(c)
+    assert m, 'no cmd'
+    for k, v in m.groupdict().items():
+        if not v:
+            continue
+        match k:
+            case 'num':
+                return int(v) if state == 0 else int(str(state) + v)
+            case 'mul':
+                return state * int(v)
+            case 'div':
+                return state // int(v)
+            case 'sbs':
+                s = str(state)
+                a, b = v.split('->')
+                s = s.replace(a, b)
+                return int(s)
+            case 'oct':
+                return int(oct(state)[2:])
+            case 'bksp':
+                s = str(state)
+                return int(str(state)[:-1]) if len(s) > 1 else 0
 
 def sim(cmds, left, state, nums):
     nums.add(state)
